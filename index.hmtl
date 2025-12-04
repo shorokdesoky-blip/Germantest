@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تعلم الألمانية - Deutsch Lernen</title>
+    
+    <style>
+        /* تنسيق الجسم الأساسي */
+        body {
+            font-family: 'Tahoma', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f4f8; 
+            color: #1c3144; 
+            text-align: right;
+        }
+
+        /* تنسيق رأس الصفحة (Header) */
+        header {
+            background-color: #004c99; 
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            margin-bottom: 5px;
+        }
+
+        /* تنسيق المحتوى الرئيسي */
+        main {
+            padding: 20px;
+            max-width: 950px;
+            margin: 30px auto;
+        }
+
+        /* تنسيق أقسام الدروس */
+        .lesson-box, .test-box {
+            background: white;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            border-right: 5px solid #ffcc00; 
+        }
+
+        /* تنسيق جدول القواعد */
+        .grammar-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            text-align: center;
+        }
+        .grammar-table th, .grammar-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+        }
+        .grammar-table th {
+            background-color: #e6f7ff;
+        }
+
+        /* تنسيق قسم الاختبار */
+        #answerInput {
+            padding: 10px;
+            margin-left: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 200px;
+            text-align: right; 
+        }
+
+        #checkButton {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+        }
+        #checkButton:hover {
+            background-color: #0056b3;
+        }
+
+        /* تنسيق التذييل */
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #1c3144;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🇩🇪 تعلم الألمانية بسهولة (A1)</h1>
+        <p>ابدأ رحلتك مع الكلمات والعبارات الأساسية.</p>
+    </header>
+
+    <main>
+        <section class="lesson-box">
+            <h2>الدرس الأول: التحيات والوداع</h2>
+            <div class="word-list">
+                <p><strong>مرحباً:</strong> Hallo</p>
+                <p><strong>صباح الخير:</strong> Guten Morgen</p>
+                <p><strong>مساء الخير:</strong> Guten Abend</p>
+                <p><strong>إلى اللقاء:</strong> Auf Wiedersehen</p>
+            </div>
+        </section>
+
+        <section class="lesson-box">
+            <h2>القواعد: تصريف الفعل "Sein" (يكون)</h2>
+            <table class="grammar-table">
+                <tr><th>ضمير</th><th>تصريف</th><th>المعنى</th></tr>
+                <tr><td>Ich</td><td>bin</td><td>أنا أكون</td></tr>
+                <tr><td>Du</td><td>bist</td><td>أنت تكون</td></tr>
+                <tr><td>Er/Sie/Es</td><td>ist</td><td>هو/هي يكون/تكون</td></tr>
+            </table>
+        </section>
+
+        <section class="test-box">
+            <h2>اختبار سريع (JavaScript)</h2>
+            <p id="quiz-question">ما هي كلمة "شكراً" باللغة الألمانية؟</p>
+            <input type="text" id="answerInput" placeholder="اكتب الإجابة هنا">
+            <button id="checkButton">تحقق من الإجابة</button>
+            <p id="feedback" style="margin-top: 10px; font-weight: bold;">(النتيجة ستظهر هنا)</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>Deutsch Lernen &copy; 2025</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. تحديد العناصر
+            const input = document.getElementById('answerInput');
+            const button = document.getElementById('checkButton');
+            const feedback = document.getElementById('feedback');
+            
+            // 2. تعريف الإجابة الصحيحة
+            const correctAnswer = 'Danke'; // كلمة "شكراً"
+
+            // 3. تعريف دالة التحقق
+            function checkAnswer() {
+                // الحصول على إجابة المستخدم وإزالة المسافات الزائدة
+                const userAnswer = input.value.trim(); 
+
+                if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+                    feedback.textContent = 'إجابة صحيحة! أحسنت.';
+                    feedback.style.color = '#28a745'; // أخضر
+                } else if (userAnswer === '') {
+                    feedback.textContent = 'الرجاء كتابة إجابتك.';
+                    feedback.style.color = '#ffc107'; // أصفر
+                }
+                else {
+                    feedback.textContent = `إجابة خاطئة. الإجابة الصحيحة هي: ${correctAnswer}`;
+                    feedback.style.color = '#dc3545'; // أحمر
+                }
+            }
+
+            // 4. ربط الدالة بالزر
+            button.addEventListener('click', checkAnswer);
+
+            // للسماح بالتحقق عند الضغط على Enter
+            input.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkAnswer();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
